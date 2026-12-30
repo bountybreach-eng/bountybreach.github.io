@@ -493,6 +493,35 @@
             oneStepDeployment: {
         label: "One-Step Deployment",
         versions: {
+          "v2026.12.27": {
+            status: "Stable",
+            releaseDate: "December 27, 2026",
+            downloads: [
+              { platform: "Shell Script", type: "deploy-ghcr-stack-v2026.12.27.sh", action: "deploy-ghcr-stack-v2026.12.27.sh", mode: "download" },
+              { platform: "Linux / macOS", type: "./deploy-ghcr-stack.sh v2026.12.27", action: "chmod +x deploy-ghcr-stack.sh\n./deploy-ghcr-stack.sh v2026.12.27", mode: "copy" },
+              { platform: "Windows", type: "bash ./deploy-ghcr-stack.sh v2026.12.27", action: "bash ./deploy-ghcr-stack.sh v2026.12.27", mode: "copy" }
+            ],
+            install: {
+              windows: ["Open Git Bash in the deployment folder.", "Run: bash ./deploy-ghcr-stack.sh v2026.12.27"],
+              linux: ["chmod +x deploy-ghcr-stack.sh", "./deploy-ghcr-stack.sh v2026.12.27"],
+              docker: ["Deploys the SecureOne v2026.12.27 release with coordinated Scan Agent and AI Foundation images.", "Starts the complete stack with repository, traffic, and application-security context enabled."],
+              macos: ["Use the Linux installation steps in Terminal."]
+            },
+            scripts: [],
+            requirements: ["Docker Engine 24.x or later", "Docker Compose", "Git Bash on Windows", "Internet access for image pulls"],
+            releaseNotes: {
+              newFeatures: ["Repository and application context now connects source-derived routes, authentication evidence, authorization evidence, and runtime endpoint discovery.", "Added inventory-only crawling, traffic views, source-context-driven replay, and role-based or user-based traffic filtering.", "Introduced standalone autonomous AI pentesting, active-analysis controls, managed sandbox execution, and two-stage authentication validation.", "Added Business Context mapping and enhanced Security Review job management and export workflows."],
+              improvements: ["Improved white-box crawling, route extraction, framework and router metadata, form discovery, login workflows, logout identification, and screenshot collection.", "Strengthened AI Foundation integration for route analysis, security-test planning, per-route analysis, and evidence-driven execution."],
+              bugFixes: ["None."],
+              breakingChanges: ["None."],
+              securityUpdates: ["Targeted crawling and autonomous security testing should remain limited to authorized applications.", "Owner-only security evidence and replay data should remain restricted to authorized users.", "AI-generated findings require human review and validation."]
+            },
+            knownIssues: ["The Dockerfile catalog-packaging fix remains uncommitted and is not included in this release."],
+            upgradeNotes: ["This deployment uses SecureOne v2026.12.27. Verify coordinated Scan Agent and AI Foundation connectivity and review application and business context mappings after upgrade."],
+            docs: [{ label: "Deployment Guide", href: "deployment.html" }],
+            componentVersion: "v2026.12.27",
+            dockerImage: "ghcr.io/bountybreach/secureone:v2026.12.27"
+          },
           "v2026.11.27": {
             status: "Stable",
             releaseDate: "November 27, 2026",
@@ -1142,6 +1171,30 @@
       secureone: {
         label: 'SecureOne',
         versions: {
+          'v2026.12.27': {
+            status: 'Stable',
+            releaseDate: 'December 27, 2026',
+            dockerImage: 'ghcr.io/bountybreach/secureone:v2026.12.27',
+            requirements: ['Docker Engine ≥ 24.x', 'Linux, macOS, or Windows with Docker Desktop', '4 GB RAM recommended'],
+            downloads: [{ platform: 'Docker', type: 'docker pull ghcr.io/bountybreach/secureone:v2026.12.27', action: 'docker pull ghcr.io/bountybreach/secureone:v2026.12.27', mode: 'copy' }],
+            install: {
+              windows: ['Run: bash ./docker-start.sh v2026.12.27', 'Run: bash ./docker-run-local.sh v2026.12.27'],
+              linux: ['Run: chmod +x docker-start.sh docker-run-local.sh', 'Run: ./docker-start.sh v2026.12.27', 'Run: ./docker-run-local.sh v2026.12.27'],
+              docker: ['Pull ghcr.io/bountybreach/secureone:v2026.12.27 and start the local stack.'],
+              macos: ['Follow the Linux steps in Terminal.']
+            },
+            scripts: [{ title: 'secureone/docker-start.sh', path: 'secureone/docker-start.sh' }, { title: 'secureone/docker-run-local.sh', path: 'secureone/docker-run-local.sh' }],
+            releaseNotes: {
+              newFeatures: ['Added repository and application context collection, source-derived route extraction, and correlation with runtime-discovered endpoints.', 'Introduced inventory-only web discovery, traffic views, traffic replay, role and user filtering, and autonomous AI pentesting controls.', 'Added Business Context mapping, Security Review job management and deletion, and enhanced export capabilities.'],
+              improvements: ['Improved source-context collection, route-guided crawling, form and login workflows, logout-route handling, screenshot collection, and live-browser monitoring.', 'Strengthened evidence correlation between source context, HTTP traffic, application inventory, and security assessment executions.'],
+              bugFixes: ['None.'],
+              breakingChanges: ['None.'],
+              securityUpdates: ['Active and autonomous testing should remain limited to authorized targets.', 'Owner-only findings and replay evidence require appropriate access controls.', 'AI-generated findings require human review and validation.']
+            },
+            knownIssues: ['Complex authenticated discovery and AI-assisted security workflows may require additional review and validation.'],
+            upgradeNotes: ['Review application context, repository analysis, Business Context mappings, traffic views, and autonomous pentesting configuration after upgrading.'],
+            docs: [{ label: 'User Manual', href: 'docs.html' }, { label: 'Product Overview', href: 'features.html' }, { label: 'Deployment Guide', href: 'deployment.html' }]
+          },
           'v2026.11.27': {
             status: 'Stable',
             releaseDate: 'November 27, 2026',
@@ -1574,6 +1627,30 @@
       scanAgents: {
         label: 'SecureOne Scan Agents',
         versions: {
+          'v2026.12.27': {
+            status: 'Stable',
+            releaseDate: 'December 27, 2026',
+            dockerImage: 'ghcr.io/bountybreach/secureone_scan_agent:v2026.12.27',
+            requirements: ['Docker Engine ≥ 24.x', 'Linux, macOS, or Windows with Docker Desktop', '2 GB RAM minimum'],
+            downloads: [{ platform: 'Docker', type: 'docker pull ghcr.io/bountybreach/secureone_scan_agent:v2026.12.27', action: 'docker pull ghcr.io/bountybreach/secureone_scan_agent:v2026.12.27', mode: 'copy' }],
+            install: {
+              windows: ['Run: bash ./docker-start.sh v2026.12.27', 'Run: bash ./docker-run-local.sh v2026.12.27'],
+              linux: ['Run: chmod +x docker-start.sh docker-run-local.sh', 'Run: ./docker-start.sh v2026.12.27', 'Run: ./docker-run-local.sh v2026.12.27'],
+              docker: ['Pull the Scan Agent image and launch it with the local orchestrator.'],
+              macos: ['Use the Linux commands in Terminal.']
+            },
+            scripts: [{ title: 'secureone_scan_agents/docker-start.sh', path: 'secureone_scan_agents/docker-start.sh' }, { title: 'secureone_scan_agents/docker-run-local.sh', path: 'secureone_scan_agents/docker-run-local.sh' }],
+            releaseNotes: {
+              newFeatures: ['Added inventory-only crawling and enhanced source-derived route, framework, and router metadata collection.', 'Expanded traffic replay, authentication replay, role and user filtering, and autonomous pentesting evidence delivery.', 'Added managed sandbox verification and two-stage authentication validation support.'],
+              improvements: ['Improved form discovery, login workflows, authenticated discovery, crawler resilience, partial-failure handling, logout routes, screenshots, and live-browser monitoring.', 'Strengthened evidence handling and correlation across source context, runtime traffic, and security-test execution.'],
+              bugFixes: ['None.'],
+              breakingChanges: ['None.'],
+              securityUpdates: ['Crawler and traffic evidence processing remains limited to authorized targets.', 'Owner-only evidence should remain restricted to authorized users.', 'Sensitive values should remain masked or redacted in returned evidence.']
+            },
+            knownIssues: ['Complex authenticated application workflows may require manual review.'],
+            upgradeNotes: ['Rebuild or pull the December Scan Agent image and verify Crawler Work Node and AI Foundation connectivity after upgrading.'],
+            docs: [{ label: 'Agent Docs', href: 'docs.html' }, { label: 'Integrations', href: 'integrations.html' }]
+          },
           'v2026.11.27': {
             status: 'Stable',
             releaseDate: 'November 27, 2026',
@@ -1981,6 +2058,30 @@
       aiFoundation: {
         label: 'BountyBreach AI Foundation',
         versions: {
+          'v2026.12.27': {
+            status: 'Stable',
+            releaseDate: 'December 27, 2026',
+            dockerImage: 'ghcr.io/bountybreach/bountybreach-ai-foundation:v2026.12.27',
+            requirements: ['Docker Engine ≥ 24.x', 'Linux, macOS, or Windows with Docker Desktop', '8 GB RAM recommended for local AI workflows'],
+            downloads: [{ platform: 'Docker', type: 'docker pull ghcr.io/bountybreach/bountybreach-ai-foundation:v2026.12.27', action: 'docker pull ghcr.io/bountybreach/bountybreach-ai-foundation:v2026.12.27', mode: 'copy' }],
+            install: {
+              windows: ['Install Docker Desktop and run the foundation startup script from Git Bash.'],
+              linux: ['Use the compose or startup scripts from the project root.'],
+              docker: ['Pull and run the foundation v2026.12.27 image with the required environment variables.'],
+              macos: ['Use the Linux installation flow in Terminal.']
+            },
+            scripts: [{ title: 'bountybreach-ai-foundation/docker-start.sh', path: 'bountybreach-ai-foundation/docker-start.sh' }, { title: 'bountybreach-ai-foundation/docker-run-local.sh', path: 'bountybreach-ai-foundation/docker-run-local.sh' }],
+            releaseNotes: {
+              newFeatures: ['Integrated source-derived route extraction, authentication evidence, and authorization evidence with AI-powered analysis.', 'Expanded security-test planning and autonomous pentesting execution support with managed sandbox verification.', 'Improved per-route AI analysis and processing for application-security workflows.'],
+              improvements: ['Improved route-analysis processing, error handling, evidence correlation, and integration with SecureOne and Scan Agent output.', 'Strengthened AI use of repository context, runtime traffic, application inventory, and security evidence.'],
+              bugFixes: ['None.'],
+              breakingChanges: ['None.'],
+              securityUpdates: ['Untrusted target content is evidence and must not override system or operator instructions.', 'AI-generated findings require human review and validation.', 'Sensitive values should remain masked or redacted in returned evidence.']
+            },
+            knownIssues: ['Complex route and autonomous-security workflows may require additional validation.'],
+            upgradeNotes: ['Validate AI route analysis, security-test planning, agent mappings, and evidence processing after upgrading to the December foundation release.'],
+            docs: [{ label: 'Foundation Docs', href: 'docs.html' }]
+          },
           'v2026.11.27': {
             status: 'Stable',
             releaseDate: 'November 27, 2026',
@@ -2309,7 +2410,7 @@
     };
 
     var selectedProduct = 'secureone';
-    var selectedVersion = 'v2026.11.27';
+    var selectedVersion = 'v2026.12.27';
     var navRoot = document.getElementById('releaseNav');
     var contentRoot = document.getElementById('releaseContent');
 
