@@ -419,6 +419,7 @@ printf "\nStarting SecureAI application...\n"
 docker run -d \
   --name "$BB_AI_APP_FOUNDATION_CONTAINER" \
   --network "$NETWORK" \
+  --network-alias ai-foundation \
   -p 8100:8100 \
   -e DATABASE_URL="postgresql+psycopg2://${SECUREAI_DB_USER}:${SECUREAI_DB_PASSWORD}@${BB_AI_DB_FOUNDATION_CONTAINER}:5432/${SECUREAI_DB_NAME}" \
   --add-host=host.docker.internal:host-gateway \
